@@ -1,0 +1,200 @@
+/* configuração geral */
+*{ box-sizing: border-box; margin: 0; padding: 0; }
+
+:root{
+  --accent: #0b5fff;
+  --muted: #6b7280;
+  --radius: 10px;
+  --gutter: 20px;
+  font-size: 16px;
+}
+
+/* rolagem suave */
+html{
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+/* corpo da página */
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #111827;
+  line-height: 1.45;
+}
+
+/* barra de navegação sticky no topo */
+.navbar{
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--accent);
+  padding: 12px 0;
+  text-align: center;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  z-index: 1000;
+  margin: 0;
+}
+
+.navbar ul{
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar a{
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.8);
+  transition: 0.2s;
+}
+
+.navbar a:hover{
+  background: white;
+  color: var(--accent);
+}
+
+/* container principal: currículo + imagem */
+.container {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 60px);
+  gap: 20px;
+  padding: 20px;
+  background: #f8fafc;
+}
+
+/* currículo à esquerda */
+.resume {
+  flex: 0 0 60%;
+  background: url('banner.jpg') no-repeat center/cover;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(16,24,40,0.08);
+  color: #111827;
+  padding: 28px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* overlay para legibilidade */
+.resume::before{
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.9);
+  z-index: 0;
+  border-radius: var(--radius);
+}
+.resume > *{
+  position: relative;
+  z-index: 1;
+}
+
+/* cabeçalho */
+.resume-header{
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--gutter);
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(15, 23, 42, 0.04);
+}
+.full-name{
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.contact{
+  color: var(--muted);
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+.role{
+  background: linear-gradient(120deg, var(--accent), #2dd4bf 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+  text-align: right;
+  font-size: 2rem;
+}
+
+/* seções */
+.section{ margin-top: 18px; }
+.section h2{
+  font-size: 2rem;
+  margin-bottom: 8px;
+  color: #0f172a;
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+  font-weight: 700;
+}
+.section-text{ color: #374151; }
+
+/* items (formação / experiências) */
+.item{ margin: 10px 0 0 0; }
+.item-title{ font-size: 0.98rem; font-weight: 600; }
+.item-meta{ font-size: 0.86rem; color: var(--muted); margin: 4px 0; }
+.item-desc{ font-size: 0.92rem; color: #374151; }
+
+/* lista de skills */
+.skills{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin-top: 8px;
+}
+.skills li{
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  font-size: 0.9rem;
+}
+
+.foto-perfil {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #000000;
+}
+
+/* rodapé */
+.resume-footer {
+  background-color: #003366;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+.resume-footer a {
+  color: #00aced;
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+.resume-footer a:hover {
+  text-decoration: underline;
+}
+
+/* responsivo */
+@media (max-width: 900px){
+  .container { flex-direction: column; }
+  .resume { flex: 1; width: 100%; }
+}
